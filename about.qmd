@@ -1,0 +1,25 @@
+---
+title: "About"
+subtitle: "Liquid Glass design philosophy, accessibility fallbacks, and colophon."
+page-layout: article
+toc: true
+---
+
+## Philosophy
+
+**Quarto Glass** is the Liquid Glass edition in our family of Quarto website templates. It pairs translucent frosted panes, specular hairline borders, and serene ambient depth with crisp editorial readability across both light and dark modes.
+
+Looking for a flat, minimalist Notion-inspired alternative? See the companion [quarto-website-template](https://github.com/igor-kan/quarto-website-template).
+
+## Built-In Quality Features
+
+| Category | Included Capabilities |
+| :--- | :--- |
+| **Liquid Glass Design** | Ambient radial mesh backdrop, frosted `backdrop-filter` glass panes, specular inner top-edge highlights, `in oklab` translucent gradients, and automatic `@media (prefers-reduced-transparency: reduce)` solid fallbacks. |
+| **Reading Experience** | Scroll-driven reading progress bar, balanced headlines (`text-wrap: balance`), `72ch` prose measure, hover citations & BibTeX (`references.bib`), section link copy toast, lightbox zoom, and print CSS. |
+| **Navigation & Discovery** | Keyboard shortcuts (<kbd>/</kbd> search, <kbd>t</kbd> theme, <kbd>g</kbd> chords, <kbd>?</kbd> help modal), cross-document `@view-transition`, RSS feed (`posts/index.xml`), and custom `404.qmd`. |
+| **Developer Workflow** | `scripts/init_site.py` (`blog`/`course`/`docs` presets), `scripts/new_post.py`, `scripts/audit_site.py` link/HTML auditor, `tests/test_scripts.py`, `Makefile`, and zero-touch GitHub Pages CI/CD. |
+
+## Colophon
+
+Built with [Quarto](https://quarto.org), deployed via GitHub Actions to GitHub Pages, and licensed under the MIT License.

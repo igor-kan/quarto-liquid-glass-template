@@ -1,0 +1,38 @@
+/*-- scss:defaults --*/
+
+// Liquid Glass — Dark Palette
+$body-bg: #0b0f17;
+$body-color: #eef2f7;
+$body-secondary-color: #9aa7bd;
+
+$primary: #5eb5ff;
+$secondary: #9aa7bd;
+$link-color: #6bc0ff;
+$link-hover-color: #9cd6ff;
+
+$border-color: rgba(255, 255, 255, 0.14);
+$code-bg: rgba(28, 35, 48, 0.62);
+$code-color: #ff8b94;
+$pre-bg: rgba(22, 28, 39, 0.64);
+
+$navbar-bg: rgba(14, 19, 29, 0.62);
+$navbar-fg: #eef2f7;
+$navbar-hl: #6bc0ff;
+
+$footer-bg: transparent;
+$footer-fg: #9aa7bd;
+
+$callout-color-note: #5eb5ff;
+$callout-color-tip: #38d9b9;
+$callout-color-important: #a78bfa;
+$callout-color-warning: #ffb057;
+$callout-color-caution: #ff7a85;
+
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", Inter, Helvetica, Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+$headings-font-weight: 680;
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1.15rem;
+
+/*-- scss:rules --*/

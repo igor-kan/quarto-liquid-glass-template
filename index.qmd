@@ -1,0 +1,50 @@
+---
+pagetitle: "Quarto Glass — Liquid Glass Quarto Website Template"
+page-layout: full
+title-block-style: none
+toc: false
+listing:
+  id: recent-posts
+  contents: "posts/*/index.qmd"
+  sort: "date desc"
+  type: default
+  max-items: 5
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields: [date, title, description, categories, reading-time]
+---
+
+::: {.hero-banner}
+[Liquid Glass Template]{.hero-eyebrow}
+
+# Quarto Glass
+### A luminous Liquid Glass Quarto foundation for essays, technical writing, research notes, and course sites.
+
+::: {.hero-actions}
+[Browse Posts](posts/index.qmd){.hero-btn .hero-btn-primary}
+[Customization Guide](guides/customization.qmd){.hero-btn}
+:::
+:::
+
+::: {.card-grid}
+::: {.glass-card}
+### [Posts & Essays](posts/index.qmd)
+Long-form writing, equations, diagrams, and frosted category archives.
+:::
+
+::: {.glass-card}
+### [Guides & Docs](guides/index.qmd)
+Structured technical handbooks, presets, and reference tables.
+:::
+
+::: {.glass-card}
+### [About & Colophon](about.qmd)
+Liquid Glass design system, accessibility fallbacks, and CI/CD architecture.
+:::
+:::
+
+## Recent Posts
+
+::: {#recent-posts}
+:::

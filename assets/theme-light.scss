@@ -1,0 +1,39 @@
+/*-- scss:defaults --*/
+
+// Liquid Glass — Light Palette
+$white: #ffffff;
+$body-bg: #eef3fb;
+$body-color: #141923;
+$body-secondary-color: #4b5568;
+
+$primary: #0a66c2;
+$secondary: #5a6578;
+$link-color: #0a66c2;
+$link-hover-color: #074c94;
+
+$border-color: rgba(15, 23, 42, 0.1);
+$code-bg: rgba(255, 255, 255, 0.65);
+$code-color: #c22e4c;
+$pre-bg: rgba(255, 255, 255, 0.65);
+
+$navbar-bg: rgba(255, 255, 255, 0.6);
+$navbar-fg: #141923;
+$navbar-hl: #0a66c2;
+
+$footer-bg: transparent;
+$footer-fg: #5a6578;
+
+$callout-color-note: #0a66c2;
+$callout-color-tip: #0d8a72;
+$callout-color-important: #6d4aff;
+$callout-color-warning: #c86a09;
+$callout-color-caution: #d63649;
+
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", Inter, Helvetica, Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+$headings-font-weight: 680;
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1.15rem;
+
+/*-- scss:rules --*/

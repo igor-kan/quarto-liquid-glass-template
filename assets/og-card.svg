@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Quarto Glass Liquid Glass Website Template">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="55%" stop-color="#101829"/>
+      <stop offset="100%" stop-color="#131126"/>
+    </linearGradient>
+    <radialGradient id="blob1" cx="15%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#2f8cff" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#2f8cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blob2" cx="88%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blob3" cx="55%" cy="92%" r="55%">
+      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassPane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#9cd6ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#canvas)"/>
+  <rect width="1200" height="630" fill="url(#blob1)"/>
+  <rect width="1200" height="630" fill="url(#blob2)"/>
+  <rect width="1200" height="630" fill="url(#blob3)"/>
+
+  <!-- Frosted Glass Main Card -->
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="url(#glassPane)" stroke="url(#rim)" stroke-width="2"/>
+
+  <!-- Geometric Q Glass Mark -->
+  <rect x="104" y="106" width="68" height="68" rx="18" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.38)" stroke-width="1.8"/>
+  <circle cx="136.5" cy="138.5" r="14" fill="none" stroke="#f3f8ff" stroke-width="5.2"/>
+  <line x1="143" y1="145" x2="154" y2="156" stroke="#f3f8ff" stroke-width="5.2" stroke-linecap="round"/>
+  <circle cx="154" cy="123" r="4" fill="#38d9b9"/>
+
+  <!-- Eyebrow -->
+  <rect x="192" y="122" width="268" height="36" rx="18" fill="rgba(107,192,255,0.16)" stroke="rgba(255,255,255,0.32)" stroke-width="1.4"/>
+  <text x="326" y="146" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4" fill="#9cd6ff">LIQUID GLASS EDITION</text>
+
+  <!-- Title & Subtitle -->
+  <text x="104" y="274" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="74" font-weight="700" fill="#f3f8ff">Quarto Glass</text>
+  <text x="104" y="338" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="29" fill="#c7d3e6">Translucent frosted glass surfaces, ambient depth, and</text>
+  <text x="104" y="378" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="29" fill="#c7d3e6">specular polish for blogs, research notes, and course sites.</text>
+
+  <!-- Glass Feature Pills -->
+  <g font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="18" fill="#eef4fc">
+    <rect x="104" y="432" width="186" height="44" rx="22" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+    <text x="197" y="460" text-anchor="middle">Liquid Glass UI</text>
+
+    <rect x="306" y="432" width="190" height="44" rx="22" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+    <text x="401" y="460" text-anchor="middle">Light &amp; Dark Mesh</text>
+
+    <rect x="512" y="432" width="210" height="44" rx="22" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+    <text x="617" y="460" text-anchor="middle">Blog · Course · Docs</text>
+
+    <rect x="738" y="432" width="208" height="44" rx="22" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+    <text x="842" y="460" text-anchor="middle">CI/CD &amp; Site Audit</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="104" y1="518" x2="1096" y2="518" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+  <text x="104" y="556" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#a8b7ce">igor-kan.github.io/quarto-liquid-glass-template</text>
+  <text x="1096" y="556" text-anchor="end" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="20" fill="#a8b7ce">© 2026 Igor Kan</text>
+</svg>

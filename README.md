@@ -1,0 +1,65 @@
+# Quarto Glass — Liquid Glass Quarto Website Template
+
+A **Liquid Glass** Quarto website template featuring frosted translucent glass panes, specular inner rim highlights, serene ambient mesh depth in light and dark modes, and zero-touch GitHub Pages CI/CD.
+
+- **Live Demo:** [https://igor-kan.github.io/quarto-liquid-glass-template](https://igor-kan.github.io/quarto-liquid-glass-template)
+- **Repository:** [https://github.com/igor-kan/quarto-liquid-glass-template](https://github.com/igor-kan/quarto-liquid-glass-template)
+- **Companion Minimalist Notion Edition:** [https://github.com/igor-kan/quarto-website-template](https://github.com/igor-kan/quarto-website-template)
+
+---
+
+## Highlights
+
+### Liquid Glass Visual System
+- **Translucent Frosted Surfaces**: Navbar, hero banner, `.glass-card` / `.feature-card` / `.course-card`, listing post cards, categories sidebar, callouts, `<details>` toggles, code blocks, tables, and dialogs styled with `backdrop-filter: blur(...) saturate(...)`, diagonal `in oklab` glass gradients, specular top-edge sheen, and layered shadows.
+- **Light & Dark Ambient Mesh**: Airy crystalline porcelain/sky/aqua/lavender mesh in light mode and obsidian/cerulean/teal/violet aurora mesh in dark mode (`respect-user-color-scheme: true` + synced native scrollbars via `color-scheme`).
+- **Accessible by Default**: High-contrast ink tokens, `@supports not (backdrop-filter: blur(1px))` fallback, `@media (prefers-reduced-transparency: reduce)` solid surface mode, `@media (prefers-reduced-motion: reduce)` safety, and a clean print stylesheet (`@media print`).
+
+### Reading, Navigation & Developer Workflow
+- **Smooth Page Transitions**: Cross-document `@view-transition { navigation: auto; }` with `<link rel="expect" href="#quarto-header" blocking="render">`.
+- **Keyboard Shortcuts**: `/` or `Ctrl/Cmd + K` (search), `t` (light/dark toggle), `g h` / `g p` / `g g` / `g a` (quick jump), `?` (shortcuts `<dialog>`).
+- **Academic & Technical Publishing**: BibTeX bibliography (`references.bib`) with hover citations, MathJax overflow safety, `lightbox: true` zoom, Mermaid diagrams, and RSS feed (`posts/index.xml`).
+- **Multi-Preset Scaffolding & QA**: `scripts/init_site.py --preset {blog,course,docs}`, `scripts/new_post.py`, `scripts/audit_site.py`, `tests/test_scripts.py`, `Makefile`, and zero-touch GitHub Actions (`publish.yml` auto-initializes `gh-pages` on fresh clones).
+
+---
+
+## Quick Start
+
+### 1. Clone This Repository
+
+```bash
+git clone https://github.com/igor-kan/quarto-liquid-glass-template.git my-site
+cd my-site
+rm -rf .git && git init -b main
+```
+
+### 2. Customize Site Metadata & Preset
+
+```bash
+python3 scripts/init_site.py \
+  --title "My Site" \
+  --subtitle "Essays, notes, and computational writing." \
+  --author "Your Name" \
+  --github-user "your-username" \
+  --repo "my-site" \
+  --preset blog \
+  --clean-demo
+```
+
+> Use `--preset course` for university course hubs or `--preset docs` for technical documentation sites.
+
+### 3. Preview, Verify & Deploy
+
+```bash
+python3 scripts/new_post.py "First Article" --categories "Notes,Design" --draft
+make preview   # Live Quarto preview
+make check     # Run unit tests + full render + link/HTML/RSS audit
+```
+
+Push to `main` and enable GitHub Pages on branch `gh-pages` (`/ root`) — `.github/workflows/publish.yml` renders and deploys automatically.
+
+---
+
+## License
+
+MIT © 2026 Igor Kan
