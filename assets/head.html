@@ -1,13 +1,17 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef3fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
-<!-- Site-wide defaults: bg = aurora | dunes | contours | studio | ocean-horizon | misty-lake | starry-peaks | glass-towers | water-lilies | great-wave | almond-blossom | starry-night -->
+<!-- Site-wide defaults: bg (any key from assets/backgrounds or aurora/studio) & glass intensity (subtle|balanced|crystal) -->
 <meta name="qs-bg" content="aurora">
 <meta name="qs-glass-intensity" content="balanced">
 <script blocking="render">
 (() => {
   const validBgs = new Set([
     "aurora", "dunes", "contours", "studio",
+    "pastel-horizon", "cloud-sea", "ember-horizon", "cirrus-blue",
+    "rose-dusk", "cumulus-glow", "mint-clouds", "crescent-twilight",
+    "monochrome-wires", "alpine-clouds", "cobalt-ridge", "azure-ridges",
+    "cloud-summit", "obsidian-peak", "mist-island", "veiled-summit",
     "ocean-horizon", "misty-lake", "starry-peaks", "glass-towers",
     "water-lilies", "great-wave", "almond-blossom", "starry-night",
   ]);

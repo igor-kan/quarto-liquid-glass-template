@@ -297,11 +297,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--bg",
         choices=(
             "aurora", "dunes", "contours", "studio",
+            "pastel-horizon", "cloud-sea", "ember-horizon", "cirrus-blue",
+            "rose-dusk", "cumulus-glow", "mint-clouds", "crescent-twilight",
+            "monochrome-wires", "alpine-clouds", "cobalt-ridge", "azure-ridges",
+            "cloud-summit", "obsidian-peak", "mist-island", "veiled-summit",
             "ocean-horizon", "misty-lake", "starry-peaks", "glass-towers",
             "water-lilies", "great-wave", "almond-blossom", "starry-night",
         ),
         default=None,
-        help="Default background canvas (minimalist, photography, or classic fine art)",
+        help="Default background canvas (minimalist, sky/clouds, mountains/mist, coast/city, or fine art)",
     )
     parser.add_argument(
         "--glass-intensity",

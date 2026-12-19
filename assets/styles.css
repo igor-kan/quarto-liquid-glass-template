@@ -253,6 +253,54 @@ html[data-bg="almond-blossom"] body::before {
 html[data-bg="starry-night"] body::before {
   background-image: var(--lg-art-scrim), url("backgrounds/starry-night.webp");
 }
+html[data-bg="pastel-horizon"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/pastel-horizon.webp");
+}
+html[data-bg="cloud-sea"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/cloud-sea.webp");
+}
+html[data-bg="ember-horizon"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/ember-horizon.webp");
+}
+html[data-bg="cirrus-blue"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/cirrus-blue.webp");
+}
+html[data-bg="rose-dusk"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/rose-dusk.webp");
+}
+html[data-bg="cumulus-glow"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/cumulus-glow.webp");
+}
+html[data-bg="mint-clouds"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/mint-clouds.webp");
+}
+html[data-bg="crescent-twilight"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/crescent-twilight.webp");
+}
+html[data-bg="monochrome-wires"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/monochrome-wires.webp");
+}
+html[data-bg="alpine-clouds"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/alpine-clouds.webp");
+}
+html[data-bg="cobalt-ridge"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/cobalt-ridge.webp");
+}
+html[data-bg="azure-ridges"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/azure-ridges.webp");
+}
+html[data-bg="cloud-summit"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/cloud-summit.webp");
+}
+html[data-bg="obsidian-peak"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/obsidian-peak.webp");
+}
+html[data-bg="mist-island"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/mist-island.webp");
+}
+html[data-bg="veiled-summit"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/veiled-summit.webp");
+}
 
 ::selection {
   background-color: var(--lg-selection-bg);
@@ -1699,6 +1747,22 @@ body.quarto-dark .qs-bg-preview[data-preview="studio"] {
 .qs-bg-preview[data-preview="great-wave"] { background-image: url("backgrounds/great-wave.webp"); }
 .qs-bg-preview[data-preview="almond-blossom"] { background-image: url("backgrounds/almond-blossom.webp"); }
 .qs-bg-preview[data-preview="starry-night"] { background-image: url("backgrounds/starry-night.webp"); }
+.qs-bg-preview[data-preview="pastel-horizon"] { background-image: url("backgrounds/pastel-horizon.webp"); }
+.qs-bg-preview[data-preview="cloud-sea"] { background-image: url("backgrounds/cloud-sea.webp"); }
+.qs-bg-preview[data-preview="ember-horizon"] { background-image: url("backgrounds/ember-horizon.webp"); }
+.qs-bg-preview[data-preview="cirrus-blue"] { background-image: url("backgrounds/cirrus-blue.webp"); }
+.qs-bg-preview[data-preview="rose-dusk"] { background-image: url("backgrounds/rose-dusk.webp"); }
+.qs-bg-preview[data-preview="cumulus-glow"] { background-image: url("backgrounds/cumulus-glow.webp"); }
+.qs-bg-preview[data-preview="mint-clouds"] { background-image: url("backgrounds/mint-clouds.webp"); }
+.qs-bg-preview[data-preview="crescent-twilight"] { background-image: url("backgrounds/crescent-twilight.webp"); }
+.qs-bg-preview[data-preview="monochrome-wires"] { background-image: url("backgrounds/monochrome-wires.webp"); }
+.qs-bg-preview[data-preview="alpine-clouds"] { background-image: url("backgrounds/alpine-clouds.webp"); }
+.qs-bg-preview[data-preview="cobalt-ridge"] { background-image: url("backgrounds/cobalt-ridge.webp"); }
+.qs-bg-preview[data-preview="azure-ridges"] { background-image: url("backgrounds/azure-ridges.webp"); }
+.qs-bg-preview[data-preview="cloud-summit"] { background-image: url("backgrounds/cloud-summit.webp"); }
+.qs-bg-preview[data-preview="obsidian-peak"] { background-image: url("backgrounds/obsidian-peak.webp"); }
+.qs-bg-preview[data-preview="mist-island"] { background-image: url("backgrounds/mist-island.webp"); }
+.qs-bg-preview[data-preview="veiled-summit"] { background-image: url("backgrounds/veiled-summit.webp"); }
 
 .qs-bg-sub {
   display: block;

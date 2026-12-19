@@ -11,10 +11,11 @@ A **Liquid Glass** Quarto website template featuring frosted translucent glass p
 ## Highlights
 
 ### Liquid Glass Visual System & Settings
-- **12 Curated Backgrounds** (switchable live via the navbar **Appearance Settings** button or `,`, or set as site default via `assets/head.html` / `--bg`):
-  - **Minimalist & Vector**: **Aurora**, **Silk Dunes**, **Contours**, and **Studio**.
-  - **Photography (Unsplash & Wikimedia Commons)**: **Sunrise Coast** (Sean Oulashin), **Misty Lake** (Lake Altaussee, CC BY 2.0), **Starry Peaks** (Benjamin Voros), and **Glass Towers** (Sean Pollock).
-  - **Classic Fine Art (Public Domain)**: **Water Lilies** (Claude Monet), **The Great Wave** (Katsushika Hokusai), **Almond Blossom** (Vincent van Gogh), and **The Starry Night** (Vincent van Gogh).
+- **28 Curated Backgrounds** (switchable live via the navbar **Appearance Settings** button or `,`, or set as site default via `assets/head.html` / `--bg`):
+  - **Minimalist & Vector (4)**: **Aurora**, **Silk Dunes**, **Contours**, and **Studio**.
+  - **Sky & Horizons (8)**: **Pastel Horizon**, **Cloud Sea**, **Ember Horizon**, **Cirrus Blue**, **Rose Dusk**, **Cumulus Glow**, **Mint Clouds**, and **Crescent Sky** (Unsplash photography).
+  - **Mountains & Mist (8)**: **Monochrome Mist**, **Alpine Clouds**, **Cobalt Ridge**, **Azure Ridges**, **Cloud Summit**, **Obsidian Peak**, **Mist Island**, and **Veiled Summit** (Unsplash photography).
+  - **Coast, City & Fine Art (8)**: **Sunrise Coast**, **Misty Lake** (CC BY 2.0), **Starry Peaks**, **Glass Towers**, plus **Water Lilies** (Monet), **The Great Wave** (Hokusai), **Almond Blossom** (Van Gogh), and **The Starry Night** (Van Gogh).
 - **3 Glass Intensity Levels**: Switch between **Subtle**, **Balanced**, and **Crystal** blur/translucency live in Appearance Settings.
 - **Liquid Glass Dropdowns & Overlays**: Frosted translucent `.dropdown-menu` (navbar & `</> Code` menus), progressive Liquid Glass `Order By` listbox dropdown, frosted search overlay modal, Tippy hover citation popovers, and floating back-to-top glass pill.
 - **Accessible by Default**: High-contrast ink tokens, `@supports not (backdrop-filter: blur(1px))` fallback, `@media (prefers-reduced-transparency: reduce)` solid surface mode, `@media (prefers-reduced-motion: reduce)` safety, and a clean print stylesheet (`@media print`).

@@ -55,18 +55,19 @@ When a site grows to hundreds of articles, use `./scripts/precompile.sh` followe
 
 ## Appearance & Background Settings
 
-Click the **sliders icon** in the top-right navbar (or press <kbd>,</kbd>) to open the live Appearance dialog and switch between **12 curated backgrounds** (Minimalist Vector, Photography, and Classic Fine Art) and **3 glass intensities** (`Subtle`, `Balanced`, `Crystal`):
+Click the **sliders icon** in the top-right navbar (or press <kbd>,</kbd>) to open the live Appearance dialog and switch between **28 curated backgrounds** and **3 glass intensities** (`Subtle`, `Balanced`, `Crystal`):
 
-| Category | Background Key | Description / Artist |
+| Category | Background Keys | Highlights |
 | :--- | :--- | :--- |
 | **Minimalist** | `aurora`, `dunes`, `contours`, `studio` | Diffused radial mesh, silk waves, elevation contours, or monochrome gradient |
-| **Photography** | `ocean-horizon`, `misty-lake`, `starry-peaks`, `glass-towers` | Sunrise coast (Sean Oulashin), Lake Altaussee fog (CC BY 2.0), Milky Way peaks (Benjamin Voros), glass towers (Sean Pollock) |
-| **Fine Art** | `water-lilies`, `great-wave`, `almond-blossom`, `starry-night` | Claude Monet (1906), Katsushika Hokusai (c. 1831), Vincent van Gogh (1889–1890) — Public Domain |
+| **Sky & Horizons** | `pastel-horizon`, `cloud-sea`, `ember-horizon`, `cirrus-blue`, `rose-dusk`, `cumulus-glow`, `mint-clouds`, `crescent-twilight` | Pastel dusk, cloud seas, glowing cumulus, and twilight horizons (Unsplash) |
+| **Mountains & Mist** | `monochrome-wires`, `alpine-clouds`, `cobalt-ridge`, `azure-ridges`, `cloud-summit`, `obsidian-peak`, `mist-island`, `veiled-summit` | Misty alpine ridges, monochrome fog, and sunlit cloud peaks (Unsplash) |
+| **Coast, City & Fine Art** | `ocean-horizon`, `misty-lake`, `starry-peaks`, `glass-towers`, `water-lilies`, `great-wave`, `almond-blossom`, `starry-night` | Sunrise coast, Lake Altaussee (CC BY 2.0), glass towers, Monet, Hokusai, and Van Gogh |
 
 Set your site's default background and glass intensity in `assets/head.html` (`qs-bg` / `qs-glass-intensity`) or via CLI:
 
 ```bash
-python3 scripts/init_site.py --title "My Site" --repo "my-site" --bg water-lilies --glass-intensity balanced
+python3 scripts/init_site.py --title "My Site" --repo "my-site" --bg rose-dusk --glass-intensity balanced
 ```
 
 ## Reader Keyboard Shortcuts
