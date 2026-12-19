@@ -10,14 +10,15 @@ A **Liquid Glass** Quarto website template featuring frosted translucent glass p
 
 ## Highlights
 
-### Liquid Glass Visual System
-- **Translucent Frosted Surfaces**: Navbar, hero banner, `.glass-card` / `.feature-card` / `.course-card`, listing post cards, categories sidebar, callouts, `<details>` toggles, code blocks, tables, and dialogs styled with `backdrop-filter: blur(...) saturate(...)`, diagonal `in oklab` glass gradients, specular top-edge sheen, and layered shadows.
-- **Light & Dark Ambient Mesh**: Airy crystalline porcelain/sky/aqua/lavender mesh in light mode and obsidian/cerulean/teal/violet aurora mesh in dark mode (`respect-user-color-scheme: true` + synced native scrollbars via `color-scheme`).
+### Liquid Glass Visual System & Settings
+- **6 Minimalist Art Backgrounds** (switchable live via the navbar **Appearance Settings** button or `,`, or set as site default via `assets/head.html` / `--bg`): **Aurora**, **Silk Dunes**, **Botanical**, **Prism**, **Contours**, and **Studio** — each custom-crafted in crisp vector SVG for both light and dark modes.
+- **3 Glass Intensity Levels**: Switch between **Subtle**, **Balanced**, and **Crystal** blur/translucency live in Appearance Settings.
+- **Liquid Glass Dropdowns & Overlays**: Frosted translucent `.dropdown-menu` (navbar & `</> Code` menus), progressive Liquid Glass `Order By` listbox dropdown, frosted search overlay modal, Tippy hover citation popovers, and floating back-to-top glass pill.
 - **Accessible by Default**: High-contrast ink tokens, `@supports not (backdrop-filter: blur(1px))` fallback, `@media (prefers-reduced-transparency: reduce)` solid surface mode, `@media (prefers-reduced-motion: reduce)` safety, and a clean print stylesheet (`@media print`).
 
 ### Reading, Navigation & Developer Workflow
 - **Smooth Page Transitions**: Cross-document `@view-transition { navigation: auto; }` with `<link rel="expect" href="#quarto-header" blocking="render">`.
-- **Keyboard Shortcuts**: `/` or `Ctrl/Cmd + K` (search), `t` (light/dark toggle), `g h` / `g p` / `g g` / `g a` (quick jump), `?` (shortcuts `<dialog>`).
+- **Keyboard Shortcuts**: `/` or `Ctrl/Cmd + K` (search), `t` (light/dark toggle), `,` (Appearance & background settings), `g h` / `g p` / `g g` / `g a` (quick jump), `?` (shortcuts `<dialog>`).
 - **Academic & Technical Publishing**: BibTeX bibliography (`references.bib`) with hover citations, MathJax overflow safety, `lightbox: true` zoom, Mermaid diagrams, and RSS feed (`posts/index.xml`).
 - **Multi-Preset Scaffolding & QA**: `scripts/init_site.py --preset {blog,course,docs}`, `scripts/new_post.py`, `scripts/audit_site.py`, `tests/test_scripts.py`, `Makefile`, and zero-touch GitHub Actions (`publish.yml` auto-initializes `gh-pages` on fresh clones).
 

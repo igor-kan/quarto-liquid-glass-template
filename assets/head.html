@@ -1,4 +1,26 @@
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef3fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<!-- Site-wide defaults: bg = aurora | dunes | botanical | prism | contours | studio; intensity = subtle | balanced | crystal -->
+<meta name="qs-bg" content="aurora">
+<meta name="qs-glass-intensity" content="balanced">
+<script blocking="render">
+(() => {
+  const validBgs = new Set(["aurora", "dunes", "botanical", "prism", "contours", "studio"]);
+  const validLevels = new Set(["subtle", "balanced", "crystal"]);
+  try {
+    const bgMeta = document.querySelector('meta[name="qs-bg"]');
+    const levelMeta = document.querySelector('meta[name="qs-glass-intensity"]');
+    const defaultBg = bgMeta && validBgs.has(bgMeta.content) ? bgMeta.content : "aurora";
+    const defaultLevel = levelMeta && validLevels.has(levelMeta.content) ? levelMeta.content : "balanced";
+    const storedBg = window.localStorage.getItem("qs-bg");
+    const storedLevel = window.localStorage.getItem("qs-glass-intensity");
+    document.documentElement.dataset.bg = validBgs.has(storedBg) ? storedBg : defaultBg;
+    document.documentElement.dataset.glassIntensity = validLevels.has(storedLevel) ? storedLevel : defaultLevel;
+  } catch {
+    document.documentElement.dataset.bg = "aurora";
+    document.documentElement.dataset.glassIntensity = "balanced";
+  }
+})();
+</script>
 <link rel="expect" href="#quarto-header" blocking="render">

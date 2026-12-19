@@ -1,6 +1,59 @@
 <div id="reading-progress" aria-hidden="true"></div>
 <div id="qs-toast" class="qs-toast" role="status" aria-live="polite"></div>
 
+<!-- Liquid Glass Appearance Settings Dialog -->
+<dialog id="qs-settings-dialog" class="qs-dialog qs-settings-dialog" aria-labelledby="qs-settings-title">
+  <div class="qs-dialog-header">
+    <h2 id="qs-settings-title">Appearance Settings</h2>
+    <button type="button" class="qs-dialog-close" data-close-dialog aria-label="Close appearance settings">Esc</button>
+  </div>
+
+  <div class="qs-settings-section">
+    <span class="qs-settings-label">Background Canvas</span>
+    <div class="qs-bg-grid" role="group" aria-label="Background art choices">
+      <button type="button" class="qs-bg-card" data-bg-choice="aurora" aria-pressed="false">
+        <span class="qs-bg-preview" data-preview="aurora" aria-hidden="true"></span>
+        <span class="qs-bg-meta"><span class="qs-bg-name">Aurora</span><span class="qs-bg-check" aria-hidden="true">✓</span></span>
+      </button>
+      <button type="button" class="qs-bg-card" data-bg-choice="dunes" aria-pressed="false">
+        <span class="qs-bg-preview" data-preview="dunes" aria-hidden="true"></span>
+        <span class="qs-bg-meta"><span class="qs-bg-name">Silk Dunes</span><span class="qs-bg-check" aria-hidden="true">✓</span></span>
+      </button>
+      <button type="button" class="qs-bg-card" data-bg-choice="botanical" aria-pressed="false">
+        <span class="qs-bg-preview" data-preview="botanical" aria-hidden="true"></span>
+        <span class="qs-bg-meta"><span class="qs-bg-name">Botanical</span><span class="qs-bg-check" aria-hidden="true">✓</span></span>
+      </button>
+      <button type="button" class="qs-bg-card" data-bg-choice="prism" aria-pressed="false">
+        <span class="qs-bg-preview" data-preview="prism" aria-hidden="true"></span>
+        <span class="qs-bg-meta"><span class="qs-bg-name">Prism</span><span class="qs-bg-check" aria-hidden="true">✓</span></span>
+      </button>
+      <button type="button" class="qs-bg-card" data-bg-choice="contours" aria-pressed="false">
+        <span class="qs-bg-preview" data-preview="contours" aria-hidden="true"></span>
+        <span class="qs-bg-meta"><span class="qs-bg-name">Contours</span><span class="qs-bg-check" aria-hidden="true">✓</span></span>
+      </button>
+      <button type="button" class="qs-bg-card" data-bg-choice="studio" aria-pressed="false">
+        <span class="qs-bg-preview" data-preview="studio" aria-hidden="true"></span>
+        <span class="qs-bg-meta"><span class="qs-bg-name">Studio</span><span class="qs-bg-check" aria-hidden="true">✓</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="qs-settings-section">
+    <span class="qs-settings-label">Glass Intensity</span>
+    <div class="qs-segmented" role="group" aria-label="Glass frost intensity">
+      <button type="button" class="qs-seg-btn" data-intensity-choice="subtle" aria-pressed="false">Subtle</button>
+      <button type="button" class="qs-seg-btn" data-intensity-choice="balanced" aria-pressed="false">Balanced</button>
+      <button type="button" class="qs-seg-btn" data-intensity-choice="crystal" aria-pressed="false">Crystal</button>
+    </div>
+  </div>
+
+  <div class="qs-settings-footer">
+    <span>Press <kbd>,</kbd> anytime to open appearance</span>
+    <button type="button" class="qs-reset-btn" id="qs-reset-appearance">Reset defaults</button>
+  </div>
+</dialog>
+
+<!-- Keyboard Shortcuts Dialog -->
 <dialog id="qs-shortcuts-dialog" class="qs-dialog" aria-labelledby="qs-shortcuts-title">
   <div class="qs-dialog-header">
     <h2 id="qs-shortcuts-title">Keyboard Shortcuts</h2>
@@ -14,6 +67,10 @@
     <li class="qs-shortcut-item">
       <span>Toggle light / dark theme</span>
       <span class="qs-shortcut-keys"><kbd>t</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Appearance &amp; background settings</span>
+      <span class="qs-shortcut-keys"><kbd>,</kbd></span>
     </li>
     <li class="qs-shortcut-item">
       <span>Go to Home</span>
@@ -82,16 +139,238 @@
     toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 1800);
   };
 
-  // 3. Shortcuts dialog & keyboard navigation
-  const dialog = document.getElementById("qs-shortcuts-dialog");
-  if (dialog) {
-    const closeBtn = dialog.querySelector("[data-close-dialog]");
-    if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
+  // 3. Appearance Settings (Background Art + Glass Intensity)
+  const settingsDialog = document.getElementById("qs-settings-dialog");
+  const shortcutsDialog = document.getElementById("qs-shortcuts-dialog");
+
+  const wireDialog = (dlg) => {
+    if (!dlg) return;
+    const closeBtn = dlg.querySelector("[data-close-dialog]");
+    if (closeBtn) closeBtn.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (event) => {
+      if (event.target === dlg) dlg.close();
     });
+  };
+  wireDialog(settingsDialog);
+  wireDialog(shortcutsDialog);
+
+  const bgNames = {
+    aurora: "Aurora",
+    dunes: "Silk Dunes",
+    botanical: "Botanical",
+    prism: "Prism",
+    contours: "Contours",
+    studio: "Studio",
+  };
+
+  const syncSettingsUI = () => {
+    if (!settingsDialog) return;
+    const currentBg = document.documentElement.dataset.bg || "aurora";
+    const currentLevel = document.documentElement.dataset.glassIntensity || "balanced";
+
+    settingsDialog.querySelectorAll("[data-bg-choice]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.bgChoice === currentBg));
+    });
+    settingsDialog.querySelectorAll("[data-intensity-choice]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.intensityChoice === currentLevel));
+    });
+  };
+
+  const setBackground = (bg, announce = true) => {
+    if (!bgNames[bg]) return;
+    document.documentElement.dataset.bg = bg;
+    try { window.localStorage.setItem("qs-bg", bg); } catch {}
+    syncSettingsUI();
+    if (announce) showToast(`Background: ${bgNames[bg]}`);
+  };
+
+  const setIntensity = (level, announce = true) => {
+    if (!["subtle", "balanced", "crystal"].includes(level)) return;
+    document.documentElement.dataset.glassIntensity = level;
+    try { window.localStorage.setItem("qs-glass-intensity", level); } catch {}
+    syncSettingsUI();
+    if (announce) showToast(`Glass: ${level.charAt(0).toUpperCase() + level.slice(1)}`);
+  };
+
+  const openSettingsDialog = () => {
+    if (!settingsDialog || typeof settingsDialog.showModal !== "function") return;
+    syncSettingsUI();
+    if (settingsDialog.open) settingsDialog.close();
+    else settingsDialog.showModal();
+  };
+
+  if (settingsDialog) {
+    settingsDialog.querySelectorAll("[data-bg-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => setBackground(btn.dataset.bgChoice, true));
+    });
+    settingsDialog.querySelectorAll("[data-intensity-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => setIntensity(btn.dataset.intensityChoice, true));
+    });
+    const resetBtn = document.getElementById("qs-reset-appearance");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        const bgMeta = document.querySelector('meta[name="qs-bg"]');
+        const levelMeta = document.querySelector('meta[name="qs-glass-intensity"]');
+        try {
+          window.localStorage.removeItem("qs-bg");
+          window.localStorage.removeItem("qs-glass-intensity");
+        } catch {}
+        setBackground(bgMeta ? bgMeta.content : "aurora", false);
+        setIntensity(levelMeta ? levelMeta.content : "balanced", false);
+        showToast("Appearance reset to default");
+      });
+    }
   }
 
+  // Mount Appearance Settings trigger button in navbar tools
+  const mountNavbarSettings = () => {
+    const tools = document.querySelector(".navbar .quarto-navbar-tools");
+    if (!tools || document.getElementById("qs-settings-trigger")) return;
+
+    const btn = document.createElement("button");
+    btn.id = "qs-settings-trigger";
+    btn.type = "button";
+    btn.className = "qs-settings-trigger quarto-navigation-tool";
+    btn.setAttribute("aria-label", "Appearance settings");
+    btn.setAttribute("title", "Appearance & backgrounds (press ,)");
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/>' +
+      '<line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/>' +
+      '<line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2.2" fill="currentColor"/>' +
+      "</svg>";
+    btn.addEventListener("click", openSettingsDialog);
+
+    const colorToggle = tools.querySelector(".quarto-color-scheme-toggle");
+    if (colorToggle) tools.insertBefore(btn, colorToggle);
+    else tools.appendChild(btn);
+  };
+
+  // 4. Progressive Liquid Glass Dropdown Enhancement for Quarto Listing Sort <select>
+  const enhanceGlassSelects = () => {
+    const selects = document.querySelectorAll(".listing-actions-group select.form-select");
+    selects.forEach((select) => {
+      if (select.dataset.qsEnhanced === "true") return;
+      select.dataset.qsEnhanced = "true";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "qs-glass-select";
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "qs-glass-select-trigger";
+      trigger.setAttribute("aria-haspopup", "listbox");
+      trigger.setAttribute("aria-expanded", "false");
+
+      const labelSpan = document.createElement("span");
+      const updateTriggerLabel = () => {
+        const selected = select.options[select.selectedIndex];
+        labelSpan.textContent = selected ? selected.textContent.trim() : "Order By";
+      };
+      updateTriggerLabel();
+
+      const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      chevron.setAttribute("viewBox", "0 0 20 20");
+      chevron.setAttribute("fill", "none");
+      chevron.setAttribute("class", "qs-glass-select-chevron");
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.innerHTML = '<path d="M5.5 7.5L10 12l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+
+      trigger.append(labelSpan, chevron);
+
+      const menu = document.createElement("ul");
+      menu.className = "qs-glass-select-menu";
+      menu.setAttribute("role", "listbox");
+      menu.hidden = true;
+
+      const buildOptions = () => {
+        menu.innerHTML = "";
+        Array.from(select.options).forEach((opt, idx) => {
+          const li = document.createElement("li");
+          li.setAttribute("role", "presentation");
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "qs-glass-select-option";
+          item.setAttribute("role", "option");
+          item.setAttribute("aria-selected", String(idx === select.selectedIndex));
+
+          const text = document.createElement("span");
+          text.textContent = opt.textContent.trim();
+          const check = document.createElement("span");
+          check.textContent = idx === select.selectedIndex ? "✓" : "";
+          check.setAttribute("aria-hidden", "true");
+          item.append(text, check);
+
+          item.addEventListener("click", () => {
+            select.selectedIndex = idx;
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            updateTriggerLabel();
+            buildOptions();
+            closeMenu();
+            trigger.focus();
+          });
+
+          li.appendChild(item);
+          menu.appendChild(li);
+        });
+      };
+
+      const openMenu = () => {
+        buildOptions();
+        menu.hidden = false;
+        trigger.setAttribute("aria-expanded", "true");
+      };
+
+      const closeMenu = () => {
+        menu.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+      };
+
+      trigger.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (menu.hidden) openMenu();
+        else closeMenu();
+      });
+
+      wrapper.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !menu.hidden) {
+          event.preventDefault();
+          closeMenu();
+          trigger.focus();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!wrapper.contains(event.target) && !menu.hidden) closeMenu();
+      });
+
+      // Keep native <select> intact for Quarto/List.js & form state
+      select.style.position = "absolute";
+      select.style.opacity = "0";
+      select.style.pointerEvents = "none";
+      select.style.width = "1px";
+      select.style.height = "1px";
+      select.tabIndex = -1;
+      select.setAttribute("aria-hidden", "true");
+
+      select.parentNode.insertBefore(wrapper, select.nextSibling);
+      wrapper.append(trigger, menu);
+    });
+  };
+
+  const initUI = () => {
+    mountNavbarSettings();
+    enhanceGlassSelects();
+    syncSettingsUI();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initUI);
+  } else {
+    initUI();
+  }
+
+  // 5. Keyboard navigation
   const getSiteRootUrl = (relativePath) => {
     const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
     const offset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
@@ -122,7 +401,6 @@
       return;
     }
 
-    // Two-key "g <dest>" navigation chords
     if (pendingChord === "g") {
       pendingChord = null;
       window.clearTimeout(chordTimer);
@@ -149,11 +427,17 @@
       return;
     }
 
+    if (event.key === ",") {
+      event.preventDefault();
+      openSettingsDialog();
+      return;
+    }
+
     if (event.key === "?") {
-      if (dialog && typeof dialog.showModal === "function") {
+      if (shortcutsDialog && typeof shortcutsDialog.showModal === "function") {
         event.preventDefault();
-        if (dialog.open) dialog.close();
-        else dialog.showModal();
+        if (shortcutsDialog.open) shortcutsDialog.close();
+        else shortcutsDialog.showModal();
       }
       return;
     }
@@ -174,7 +458,7 @@
     }
   });
 
-  // 4. Copy direct section link on heading anchor clicks
+  // 6. Copy direct section link on heading anchor clicks
   document.addEventListener("click", (event) => {
     const anchor = event.target.closest("a.anchorjs-link");
     if (!anchor || !navigator.clipboard) return;

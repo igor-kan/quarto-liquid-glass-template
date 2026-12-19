@@ -53,6 +53,25 @@ By default, `execute.freeze: auto` is enabled in `_quarto.yml`:
 When a site grows to hundreds of articles, use `./scripts/precompile.sh` followed by `./scripts/serve_site.sh` (`http://localhost:4200`) instead of `quarto preview` for instant static navigation.
 :::
 
+## Appearance & Background Settings
+
+Click the **sliders icon** in the top-right navbar (or press <kbd>,</kbd>) to open the live Appearance dialog and switch between **6 minimalist artistic backgrounds** and **3 glass intensities** (`Subtle`, `Balanced`, `Crystal`):
+
+| Background Key | Style |
+| :--- | :--- |
+| `aurora` | Diffused sky, aqua, and iris-violet atmospheric light field (default) |
+| `dunes` | Minimalist layered silk topographic waves |
+| `botanical` | Calm fine-line botanical silhouettes with soft watercolor wash |
+| `prism` | Architectural geometric prism planes and translucent arcs |
+| `contours` | Delicate flowing scientific elevation contours |
+| `studio` | Clean sculptural monochrome studio gradient |
+
+Set your site's default background and glass intensity in `assets/head.html` (`qs-bg` / `qs-glass-intensity`) or via CLI:
+
+```bash
+python3 scripts/init_site.py --title "My Site" --repo "my-site" --bg dunes --glass-intensity balanced
+```
+
 ## Reader Keyboard Shortcuts
 
 Every rendered page includes lightweight keyboard navigation (ignored when typing inside inputs):
@@ -61,6 +80,7 @@ Every rendered page includes lightweight keyboard navigation (ignored when typin
 | :--- | :--- |
 | <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> | Open site search overlay |
 | <kbd>t</kbd> | Toggle light / dark theme |
+| <kbd>,</kbd> | Open Appearance & background settings |
 | <kbd>g</kbd> then <kbd>h</kbd> / <kbd>p</kbd> / <kbd>g</kbd> / <kbd>a</kbd> | Jump to Home, Posts, Guides, or About |
 | <kbd>?</kbd> | Open keyboard shortcuts help dialog |
 

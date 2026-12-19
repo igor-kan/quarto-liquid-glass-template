@@ -252,6 +252,28 @@ def clean_demo_posts(root: Path) -> list[str]:
     return removed
 
 
+def update_appearance_defaults(root: Path, bg: str | None, intensity: str | None) -> None:
+    head_path = root / "assets" / "head.html"
+    if not head_path.is_file():
+        return
+    content = head_path.read_text(encoding="utf-8")
+    if bg:
+        content = re.sub(
+            r'(<meta\s+name="qs-bg"\s+content=")[^"]+(")',
+            rf"\g<1>{bg}\g<2>",
+            content,
+            count=1,
+        )
+    if intensity:
+        content = re.sub(
+            r'(<meta\s+name="qs-glass-intensity"\s+content=")[^"]+(")',
+            rf"\g<1>{intensity}\g<2>",
+            content,
+            count=1,
+        )
+    head_path.write_text(content, encoding="utf-8")
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Customize this Quarto website template for your own site."
@@ -270,6 +292,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         choices=("blog", "course", "docs"),
         default="blog",
         help="Site archetype preset: blog (default), course, or docs",
+    )
+    parser.add_argument(
+        "--bg",
+        choices=("aurora", "dunes", "botanical", "prism", "contours", "studio"),
+        default=None,
+        help="Default minimalist art background canvas",
+    )
+    parser.add_argument(
+        "--glass-intensity",
+        choices=("subtle", "balanced", "crystal"),
+        default=None,
+        help="Default Liquid Glass blur/translucency intensity",
     )
     parser.add_argument(
         "--year",
@@ -311,6 +345,8 @@ def main(argv: list[str] | None = None) -> None:
     )
     apply_preset_pages(root=root, title=args.title, subtitle=args.subtitle, preset=args.preset)
     update_posts_metadata(root=root, author=args.author, title=args.title, description=args.subtitle)
+    if args.bg or args.glass_intensity:
+        update_appearance_defaults(root=root, bg=args.bg, intensity=args.glass_intensity)
 
     print(f"Updated site '{args.title}' using preset '{args.preset}'.")
     print(f"Site URL: https://{args.github_user}.github.io/{args.repo}")
