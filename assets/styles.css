@@ -220,6 +220,40 @@ html[data-bg="studio"] body.quarto-dark::before {
     linear-gradient(180deg var(--in-oklab), #10131a, #090b10);
 }
 
+/* Real Photography & Human Fine Art Backgrounds (with adaptive Light/Dark readability scrims) */
+body.quarto-light::before {
+  --lg-art-scrim: linear-gradient(180deg, rgba(244, 247, 252, 0.30), rgba(238, 243, 251, 0.38));
+}
+
+body.quarto-dark::before {
+  --lg-art-scrim: linear-gradient(180deg, rgba(10, 14, 23, 0.52), rgba(10, 14, 23, 0.60));
+}
+
+html[data-bg="ocean-horizon"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/ocean-horizon.webp");
+}
+html[data-bg="misty-lake"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/misty-lake.webp");
+}
+html[data-bg="starry-peaks"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/starry-peaks.webp");
+}
+html[data-bg="glass-towers"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/glass-towers.webp");
+}
+html[data-bg="water-lilies"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/water-lilies.webp");
+}
+html[data-bg="great-wave"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/great-wave.webp");
+}
+html[data-bg="almond-blossom"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/almond-blossom.webp");
+}
+html[data-bg="starry-night"] body::before {
+  background-image: var(--lg-art-scrim), url("backgrounds/starry-night.webp");
+}
+
 ::selection {
   background-color: var(--lg-selection-bg);
 }
@@ -1569,30 +1603,32 @@ select.form-select option {
 
 /* Appearance Settings Modal */
 dialog.qs-settings-dialog {
-  width: min(94vw, 560px);
+  width: min(94vw, 660px);
+  max-height: 88vh;
+  overflow-y: auto;
 }
 
 .qs-settings-section {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 }
 
 .qs-settings-label {
   display: block;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 680;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--lg-ink-muted);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .qs-bg-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   .qs-bg-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1655,6 +1691,25 @@ body.quarto-dark .qs-bg-preview[data-preview="studio"] {
   background-image: linear-gradient(180deg, #1b202b, #0b0e14);
 }
 
+.qs-bg-preview[data-preview="ocean-horizon"] { background-image: url("backgrounds/ocean-horizon.webp"); }
+.qs-bg-preview[data-preview="misty-lake"] { background-image: url("backgrounds/misty-lake.webp"); }
+.qs-bg-preview[data-preview="starry-peaks"] { background-image: url("backgrounds/starry-peaks.webp"); }
+.qs-bg-preview[data-preview="glass-towers"] { background-image: url("backgrounds/glass-towers.webp"); }
+.qs-bg-preview[data-preview="water-lilies"] { background-image: url("backgrounds/water-lilies.webp"); }
+.qs-bg-preview[data-preview="great-wave"] { background-image: url("backgrounds/great-wave.webp"); }
+.qs-bg-preview[data-preview="almond-blossom"] { background-image: url("backgrounds/almond-blossom.webp"); }
+.qs-bg-preview[data-preview="starry-night"] { background-image: url("backgrounds/starry-night.webp"); }
+
+.qs-bg-sub {
+  display: block;
+  padding-inline: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--lg-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .qs-bg-meta {
   display: flex;
   align-items: center;
@@ -1663,9 +1718,12 @@ body.quarto-dark .qs-bg-preview[data-preview="studio"] {
 }
 
 .qs-bg-name {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--lg-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .qs-bg-check {
