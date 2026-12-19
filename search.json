@@ -133,11 +133,18 @@
     "text": "Adding Executable Code Cells\nBy default, execute.freeze: auto is enabled in _quarto.yml:\n\nUncomment the Python packages you need in requirements.txt (or install your own R/Julia/Python environment).\nRender locally with quarto render — Quarto saves computational outputs under _freeze/.\nCommit _freeze/ alongside your .qmd files so GitHub Actions builds in seconds without re-executing unchanged notebooks.\n\n\n\n\n\n\n\nTipZero-Lag Preview for Large Archives\n\n\n\nWhen a site grows to hundreds of articles, use ./scripts/precompile.sh followed by ./scripts/serve_site.sh (http://localhost:4200) instead of quarto preview for instant static navigation."
   },
   {
+    "objectID": "guides/customization.html#appearance-background-settings",
+    "href": "guides/customization.html#appearance-background-settings",
+    "title": "Customization & Setup Guide",
+    "section": "Appearance & Background Settings",
+    "text": "Appearance & Background Settings\nClick the sliders icon in the top-right navbar (or press ,) to open the live Appearance dialog and switch between 6 minimalist artistic backgrounds and 3 glass intensities (Subtle, Balanced, Crystal):\n\n\n\n\n\n\n\nBackground Key\nStyle\n\n\n\n\naurora\nDiffused sky, aqua, and iris-violet atmospheric light field (default)\n\n\ndunes\nMinimalist layered silk topographic waves\n\n\nbotanical\nCalm fine-line botanical silhouettes with soft watercolor wash\n\n\nprism\nArchitectural geometric prism planes and translucent arcs\n\n\ncontours\nDelicate flowing scientific elevation contours\n\n\nstudio\nClean sculptural monochrome studio gradient\n\n\n\nSet your site’s default background and glass intensity in assets/head.html (qs-bg / qs-glass-intensity) or via CLI:\npython3 scripts/init_site.py --title \"My Site\" --repo \"my-site\" --bg dunes --glass-intensity balanced"
+  },
+  {
     "objectID": "guides/customization.html#reader-keyboard-shortcuts",
     "href": "guides/customization.html#reader-keyboard-shortcuts",
     "title": "Customization & Setup Guide",
     "section": "Reader Keyboard Shortcuts",
-    "text": "Reader Keyboard Shortcuts\nEvery rendered page includes lightweight keyboard navigation (ignored when typing inside inputs):\n\n\n\n\n\n\n\nShortcut\nAction\n\n\n\n\n/ or Ctrl+K\nOpen site search overlay\n\n\nt\nToggle light / dark theme\n\n\ng then h / p / g / a\nJump to Home, Posts, Guides, or About\n\n\n?\nOpen keyboard shortcuts help dialog"
+    "text": "Reader Keyboard Shortcuts\nEvery rendered page includes lightweight keyboard navigation (ignored when typing inside inputs):\n\n\n\n\n\n\n\nShortcut\nAction\n\n\n\n\n/ or Ctrl+K\nOpen site search overlay\n\n\nt\nToggle light / dark theme\n\n\n,\nOpen Appearance & background settings\n\n\ng then h / p / g / a\nJump to Home, Posts, Guides, or About\n\n\n?\nOpen keyboard shortcuts help dialog"
   },
   {
     "objectID": "guides/customization.html#quality-checks-auditing",
