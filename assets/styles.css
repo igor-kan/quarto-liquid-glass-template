@@ -319,12 +319,13 @@ html[data-bg="veiled-summit"] body::before {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  height: 3px;
+  height: 1.5px;
   background: linear-gradient(90deg var(--in-oklab), var(--lg-accent), #38d9b9);
   transform-origin: 0 50%;
   transform: scaleX(0);
   z-index: 1080;
   pointer-events: none;
+  opacity: 0.9;
 }
 
 #reading-progress.is-hidden {
