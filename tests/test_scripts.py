@@ -105,7 +105,7 @@ class TestInitSitePresets(unittest.TestCase):
                 "--title", "Engine Docs",
                 "--repo", "engine-docs",
                 "--preset", "docs",
-                "--bg", "dunes",
+                "--bg", "water-lilies",
                 "--glass-intensity", "crystal",
             ])
             quarto_yml = (site / "_quarto.yml").read_text(encoding="utf-8")
@@ -113,7 +113,7 @@ class TestInitSitePresets(unittest.TestCase):
             index_qmd = (site / "index.qmd").read_text(encoding="utf-8")
             self.assertIn("[Documentation]{.hero-eyebrow}", index_qmd)
             head_html = (site / "assets" / "head.html").read_text(encoding="utf-8")
-            self.assertIn('<meta name="qs-bg" content="dunes">', head_html)
+            self.assertIn('<meta name="qs-bg" content="water-lilies">', head_html)
             self.assertIn('<meta name="qs-glass-intensity" content="crystal">', head_html)
 
     def test_invalid_repo_slug_rejected(self) -> None:

@@ -1,12 +1,16 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef3fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
-<!-- Site-wide defaults: bg = aurora | dunes | botanical | prism | contours | studio; intensity = subtle | balanced | crystal -->
+<!-- Site-wide defaults: bg = aurora | dunes | contours | studio | ocean-horizon | misty-lake | starry-peaks | glass-towers | water-lilies | great-wave | almond-blossom | starry-night -->
 <meta name="qs-bg" content="aurora">
 <meta name="qs-glass-intensity" content="balanced">
 <script blocking="render">
 (() => {
-  const validBgs = new Set(["aurora", "dunes", "botanical", "prism", "contours", "studio"]);
+  const validBgs = new Set([
+    "aurora", "dunes", "contours", "studio",
+    "ocean-horizon", "misty-lake", "starry-peaks", "glass-towers",
+    "water-lilies", "great-wave", "almond-blossom", "starry-night",
+  ]);
   const validLevels = new Set(["subtle", "balanced", "crystal"]);
   try {
     const bgMeta = document.querySelector('meta[name="qs-bg"]');

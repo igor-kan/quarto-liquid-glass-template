@@ -11,7 +11,10 @@ A **Liquid Glass** Quarto website template featuring frosted translucent glass p
 ## Highlights
 
 ### Liquid Glass Visual System & Settings
-- **6 Minimalist Art Backgrounds** (switchable live via the navbar **Appearance Settings** button or `,`, or set as site default via `assets/head.html` / `--bg`): **Aurora**, **Silk Dunes**, **Botanical**, **Prism**, **Contours**, and **Studio** — each custom-crafted in crisp vector SVG for both light and dark modes.
+- **12 Curated Backgrounds** (switchable live via the navbar **Appearance Settings** button or `,`, or set as site default via `assets/head.html` / `--bg`):
+  - **Minimalist & Vector**: **Aurora**, **Silk Dunes**, **Contours**, and **Studio**.
+  - **Photography (Unsplash & Wikimedia Commons)**: **Sunrise Coast** (Sean Oulashin), **Misty Lake** (Lake Altaussee, CC BY 2.0), **Starry Peaks** (Benjamin Voros), and **Glass Towers** (Sean Pollock).
+  - **Classic Fine Art (Public Domain)**: **Water Lilies** (Claude Monet), **The Great Wave** (Katsushika Hokusai), **Almond Blossom** (Vincent van Gogh), and **The Starry Night** (Vincent van Gogh).
 - **3 Glass Intensity Levels**: Switch between **Subtle**, **Balanced**, and **Crystal** blur/translucency live in Appearance Settings.
 - **Liquid Glass Dropdowns & Overlays**: Frosted translucent `.dropdown-menu` (navbar & `</> Code` menus), progressive Liquid Glass `Order By` listbox dropdown, frosted search overlay modal, Tippy hover citation popovers, and floating back-to-top glass pill.
 - **Accessible by Default**: High-contrast ink tokens, `@supports not (backdrop-filter: blur(1px))` fallback, `@media (prefers-reduced-transparency: reduce)` solid surface mode, `@media (prefers-reduced-motion: reduce)` safety, and a clean print stylesheet (`@media print`).
@@ -63,4 +66,4 @@ Push to `main` and enable GitHub Pages on branch `gh-pages` (`/ root`) — `.git
 
 ## License
 
-MIT © 2026 Igor Kan
+MIT © 2026 Igor Kan. Public-domain museum artworks sourced via Wikimedia Commons (Art Institute of Chicago / Google Art Project / Library of Congress); landscape and architectural photography sourced under Unsplash License and Creative Commons CC BY 2.0.
